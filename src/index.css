@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 8% 8%;
+    --foreground: 0 0% 100%;
+    --card: 240 7% 14%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 7% 14%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 246 100% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 18%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 67%;
+    --accent: 246 100% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 63% 46%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 52%;
+    --warning-foreground: 0 0% 9%;
+    --border: 240 6% 24%;
+    --input: 240 6% 24%;
+    --ring: 246 100% 67%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    background: radial-gradient(circle at 82% 0%, rgba(99, 91, 255, 0.16), transparent 42%),
+      radial-gradient(circle at 12% 100%, rgba(183, 125, 255, 0.08), transparent 45%),
+      #111217;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .premium-surface {
+    background: rgba(36, 36, 38, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  .premium-interaction {
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-card-hover {
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(141, 134, 255, 0.55) rgba(255, 255, 255, 0.08);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(157, 149, 255, 0.9), rgba(99, 91, 255, 0.8));
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(170, 163, 255, 1), rgba(111, 103, 255, 1));
+  }
+
+  .sphere-stage {
+    position: relative;
+    margin: 0 auto;
+    width: 132px;
+    height: 132px;
+    transform-style: preserve-3d;
+  }
+
+  .sphere-core {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 30% 28%, #ffffff 0%, rgba(255, 255, 255, 0.3) 16%, transparent 40%),
+      radial-gradient(circle at 70% 75%, rgba(99, 91, 255, 0.85), rgba(99, 91, 255, 0.05) 60%),
+      conic-gradient(
+        from 200deg,
+        #b8b3ff 0%,
+        #8d86ff 25%,
+        #635bff 55%,
+        #b77dff 80%,
+        #d8d4ff 100%
+      );
+    box-shadow:
+      inset -10px -14px 28px rgba(40, 30, 90, 0.45),
+      inset 12px 14px 30px rgba(255, 255, 255, 0.35),
+      0 0 80px rgba(99, 91, 255, 0.55),
+      0 30px 80px rgba(99, 91, 255, 0.25);
+    transform-style: preserve-3d;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: sphere-float 6s ease-in-out infinite;
+  }
+
+  .sphere-shine {
+    position: absolute;
+    top: 12%;
+    left: 18%;
+    width: 38%;
+    height: 30%;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%);
+    filter: blur(2px);
+    mix-blend-mode: screen;
+  }
+
+  .sphere-glare {
+    position: absolute;
+    inset: 8%;
+    border-radius: 9999px;
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.18) 80deg,
+      rgba(255, 255, 255, 0) 200deg
+    );
+    animation: sphere-rotate 8s linear infinite;
+    mix-blend-mode: screen;
+    opacity: 0.65;
+  }
+
+  .sphere-ring {
+    position: absolute;
+    inset: -8%;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: radial-gradient(closest-side, transparent 70%, rgba(99, 91, 255, 0.18) 90%, transparent 100%);
+    pointer-events: none;
+    animation: sphere-pulse 3.5s ease-in-out infinite;
+  }
+
+  .sphere-shadow {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 22px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(99, 91, 255, 0.45), transparent 75%);
+    filter: blur(8px);
+    animation: sphere-shadow 6s ease-in-out infinite;
+  }
+
+  @keyframes sphere-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes sphere-rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sphere-pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes sphere-shadow {
+    0%, 100% {
+      transform: translateX(-50%) scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateX(-50%) scale(0.85);
+      opacity: 0.45;
+    }
+  }
+}
