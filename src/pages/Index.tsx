@@ -29,13 +29,13 @@ const Index = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [selectedModel, setSelectedModel] = useState("OpenAI: gpt-4o-mini");
+  const [selectedModel, setSelectedModel] = useState("Profile: Balanced");
   const [isModelMenuOpen, setIsModelMenuOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const resultsRef = useRef<HTMLElement>(null);
   const modelMenuRef = useRef<HTMLDivElement>(null);
-  const modelOptions = ["OpenAI: gpt-4o-mini", "OpenAI: gpt-4.1-mini"];
+  const modelOptions = ["Profile: Balanced", "Profile: Strict"];
 
   const resizeTextarea = () => {
     const textarea = textAreaRef.current;
@@ -175,7 +175,7 @@ const Index = () => {
 
         <div className="py-12 text-center">
           <InteractiveSphere />
-          <h2 className="mt-10 text-5xl font-semibold tracking-tight text-[#f7f7ff]">Analyze with OpenAI.</h2>
+          <h2 className="mt-10 text-5xl font-semibold tracking-tight text-[#f7f7ff]">Analyze your content.</h2>
           <p className="mt-3 text-5xl font-semibold tracking-tight text-[#e9e9f7]">Plagiarism + AI Detection</p>
         </div>
 
@@ -184,7 +184,7 @@ const Index = () => {
             <p className="flex items-center gap-2 text-base font-medium">
                 <Sparkles className="h-4 w-4" /> AI Probability
             </p>
-              <p className="mt-2 text-sm text-[#a7a8bc]">Uses OpenAI + statistical signals for AI-likelihood scoring.</p>
+              <p className="mt-2 text-sm text-[#a7a8bc]">Uses statistical language signals for AI-likelihood scoring.</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-[#1a1b24]/80 p-4">
             <p className="flex items-center gap-2 text-base font-medium">
